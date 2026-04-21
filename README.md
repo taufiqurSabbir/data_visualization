@@ -20,7 +20,8 @@ pip install pandas
 
 ### Step 2: Convert trade data (XLS → CSV)
 ```bash
-cd g:\Ostad\sum
+cd <folder>
+
 python convert_xls.py
 ```
 This reads the `.xls` files from `ismData17/` and creates clean CSV files in the `data/` folder.
@@ -41,7 +42,7 @@ http://localhost:8080
 ## 📁 Folder Structure
 
 ```
-sum/
+root/
 ├── index.html              # Dashboard UI (5 sections, 22+ charts)
 ├── index.css               # Premium dark glassmorphism theme
 ├── app.js                  # Core logic — dynamic data loading, charts, CRUD
