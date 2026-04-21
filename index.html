@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DataViz Pro — Analytics Dashboard</title>
+  <meta name="description"
+    content="Professional data analysis, visualization, and management dashboard for automobile sales and international trade forecasting." />
+  <link rel="stylesheet" href="index.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+</head>
+
+<body>
+  <div class="app-container">
+
+    <!-- ===== Sidebar ===== -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-logo">
+        <div class="logo-icon">📊</div>
+        <div>
+          <h1>DataViz Pro</h1>
+          <p>Analytics Platform</p>
+        </div>
+      </div>
+
+      <div class="nav-section">
+        <div class="nav-section-title">Dashboards</div>
+        <div class="nav-item active" data-section="overview" id="nav-overview">
+          <span class="icon">🏠</span> Overview
+        </div>
+        <div class="nav-item" data-section="automobile" id="nav-automobile">
+          <span class="icon">🚗</span> Automobile Sales
+          <span class="nav-badge" id="badge-auto-count">0</span>
+        </div>
+        <div class="nav-item" data-section="trade" id="nav-trade">
+          <span class="icon">🌍</span> Trade Forecast
+          <span class="nav-badge">14</span>
+        </div>
+      </div>
+
+      <div class="nav-section">
+        <div class="nav-section-title">Management</div>
+        <div class="nav-item" data-section="management" id="nav-management">
+          <span class="icon">📋</span> Data Management
+        </div>
+        <div class="nav-item" data-section="reports" id="nav-reports">
+          <span class="icon">📑</span> Reports
+        </div>
+      </div>
+
+      <div class="sidebar-divider"></div>
+
+      <div class="sidebar-footer">
+        <div class="clock-display">🕒 <span id="clock">--:-- --</span></div>
+        <div class="date-display" id="date-display">---</div>
+      </div>
+    </aside>
+
+    <!-- ===== Main Content ===== -->
+    <main class="main-content">
+
+      <!-- ══════ OVERVIEW ══════ -->
+      <section class="dashboard-section active" id="section-overview">
+        <div class="page-header">
+          <div>
+            <h2>🏠 Dashboard Overview</h2>
+            <p>High-level summary across all datasets and recent activity</p>
+          </div>
+        </div>
+
+        <div class="kpi-grid" id="overview-kpis"></div>
+
+        <div class="overview-grid">
+          <div class="overview-card">
+            <h4>📊 Sales Distribution</h4>
+            <div class="chart-wrapper short"><canvas id="chart-ov-sales-dist"></canvas></div>
+          </div>
+          <div class="overview-card">
+            <h4>🌍 Trade Top 5</h4>
+            <div class="chart-wrapper short"><canvas id="chart-ov-trade-top5"></canvas></div>
+          </div>
+          <div class="overview-card">
+            <h4>📋 Recent Activity</h4>
+            <ul class="activity-list" id="activity-log"></ul>
+          </div>
+        </div>
+
+        <div class="chart-grid">
+          <div class="chart-card">
+            <div class="chart-card-header">
+              <h3><span class="chart-icon">📈</span> Sales Trend with Markers</h3>
+            </div>
+            <div class="chart-wrapper"><canvas id="chart-ov-trend"></canvas></div>
+          </div>
+          <div class="chart-card">
+            <div class="chart-card-header">
+              <h3><span class="chart-icon">🔵</span> Trade Balance by Product</h3>
+            </div>
+            <div class="chart-wrapper"><canvas id="chart-ov-trade-balance"></canvas></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ══════ AUTOMOBILE SALES ══════ -->
+      <section class="dashboard-section" id="section-automobile">
+        <div class="page-header">
+          <div>
+            <h2>🚗 Automobile Sales Analytics</h2>
+            <p>Sales performance, recession impact, and vehicle type insights</p>
+          </div>
+        </div>
+
+        <div class="kpi-grid" id="auto-kpis"></div>
+
+        <div class="stat-bar" id="auto-stat-bar"></div>
+
+        <div class="filter-row">
+          <select class="filter-select" id="auto-filter-type">
+            <option value="all">All Vehicle Types</option>
+          </select>
+          <select class="filter-select" id="auto-filter-recession">
+            <option value="all">All Periods</option>
+            <option value="0">Non-Recession</option>
+            <option value="1">Recession</option>
+          </select>
+          <select class="filter-select" id="auto-filter-year">
+            <option value="all">All Years</option>
+          </select>
+        </div>
+
+        <div class="chart-grid">
+          <div class="chart-card">
+            <div class="chart-card-header">
+              <h3><span class="chart-icon">📈</span> Sales Over Time</h3>
+            </div>
+            <div class="chart-wrapper"><canvas id="chart-auto-line"></canvas></div>
+          </div>
+          <div class="chart-card">
+            <div class="chart-card-header">
+              <h3><span class="chart-icon">📊</span> Sales by Vehicle Type</h3>
+            </div>
+            <div class="chart-wrapper"><canvas id="chart-auto-bar"></canvas></div>
+          </div>
+          <div class="chart-card">
+            <div class="chart-card-header">
+              <h3><span class="chart-icon">🍩</span> Ad Spend Distribution</h3>
+            </div>
+            <div class="chart-wrapper"><canvas id="chart-auto-pie"></canvas></div>
+          </div>
+          <div class="chart-card">
+            <div class="chart-card-header">
+              <h3><span class="chart-icon">🔵</span> Sales vs Unemployment</h3>
+            </div>
+            <div class="chart-wrapper"><canvas id="chart-auto-scatter"></canvas></div>
+          </div>
+          <div class="chart-card">
+            <div class="chart-card-header">
+              <h3><span class="chart-icon">🎯</span> Vehicle Type Performance Radar</h3>
+            </div>
+            <div class="chart-wrapper"><canvas id="chart-auto-radar"></canvas></div>
+          </div>
+          <div class="chart-card">
+            <div class="chart-card-header">
+              <h3><span class="chart-icon">📊</span> Yearly Sales Comparison</h3>
+            </div>
+            <div class="chart-wrapper"><canvas id="chart-auto-yearly"></canvas></div>
+          </div>
+          <div class="chart-card full-width">
+            <div class="chart-card-header">
+              <h3><span class="chart-icon">⚡</span> Recession vs Non-Recession</h3>
+            </div>
+            <div class="chart-wrapper"><canvas id="chart-auto-recession"></canvas></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ══════ TRADE FORECAST ══════ -->
+      <section class="dashboard-section" id="section-trade">
+        <div class="page-header">
+          <div>
+            <h2>🌍 D-8 Trade Forecast — Gravity Model 2030</h2>
+            <p>Tariff impact scenarios using X<sub>new</sub> = X<sub>base</sub> × e<sup>−τ × ΔT</sup></p>
+          </div>
+        </div>
+
+        <div class="kpi-grid" id="trade-kpis"></div>
+
+        <div class="chart-grid">
+          <div class="chart-card">
+            <div class="chart-card-header">
+              <h3><span class="chart-icon">📊</span> Historical Trade (2022–2024)</h3>
+            </div>
+            <div class="chart-wrapper"><canvas id="chart-trade-hist"></canvas></div>
+          </div>
+          <div class="chart-card">
+            <div class="chart-card-header">
+              <h3><span class="chart-icon">🔮</span> 2030 Forecast Scenarios</h3>
+            </div>
+            <div class="chart-wrapper"><canvas id="chart-trade-forecast"></canvas></div>
+          </div>
+          <div class="chart-card">
+            <div class="chart-card-header">
+              <h3><span class="chart-icon">🍩</span> Product Composition (2030)</h3>
+            </div>
+            <div class="chart-wrapper"><canvas id="chart-trade-pie"></canvas></div>
+          </div>
+          <div class="chart-card">
+            <div class="chart-card-header">
+              <h3><span class="chart-icon">📈</span> Aggregate Trade Trend</h3>
+            </div>
+            <div class="chart-wrapper"><canvas id="chart-trade-trend"></canvas></div>
+          </div>
+          <div class="chart-card">
+            <div class="chart-card-header">
+              <h3><span class="chart-icon">📉</span> Year-over-Year Growth Rates</h3>
+            </div>
+            <div class="chart-wrapper"><canvas id="chart-trade-growth"></canvas></div>
+          </div>
+          <div class="chart-card">
+            <div class="chart-card-header">
+              <h3><span class="chart-icon">🎯</span> Product Radar (Top 6)</h3>
+            </div>
+            <div class="chart-wrapper"><canvas id="chart-trade-radar"></canvas></div>
+          </div>
+          <div class="chart-card full-width">
+            <div class="chart-card-header">
+              <h3><span class="chart-icon">📐</span> Tariff Elasticity Sensitivity</h3>
+            </div>
+            <div class="chart-wrapper"><canvas id="chart-trade-sensitivity"></canvas></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ══════ DATA MANAGEMENT ══════ -->
+      <section class="dashboard-section" id="section-management">
+        <div class="page-header">
+          <div>
+            <h2>📋 Data Management</h2>
+            <p>Full CRUD operations — add, edit, duplicate, delete, bulk actions, and export</p>
+          </div>
+          <div class="header-actions">
+            <button class="btn btn-secondary" id="btn-import-csv">📂 Import CSV</button>
+            <input type="file" id="csv-import-input" accept=".csv" style="display:none" />
+            <button class="btn btn-success" id="btn-export-csv">⬇️ Export CSV</button>
+            <button class="btn btn-warning" id="btn-export-json">⬇️ Export JSON</button>
+            <button class="btn btn-primary" id="btn-add-record">➕ Add Record</button>
+          </div>
+        </div>
+
+        <!-- Bulk actions bar -->
+        <div class="bulk-bar" id="bulk-bar">
+          <span class="bulk-count" id="bulk-count">0</span> records selected
+          <button class="btn btn-danger btn-sm" id="btn-bulk-delete">🗑️ Delete Selected</button>
+          <button class="btn btn-secondary btn-sm" id="btn-bulk-deselect">✖ Clear Selection</button>
+        </div>
+
+        <div class="table-toolbar">
+          <div class="toolbar-left">
+            <div class="search-box">
+              <span class="search-icon">🔍</span>
+              <input type="text" id="table-search" placeholder="Search records..." />
+            </div>
+            <select class="filter-select" id="mgmt-filter-type">
+              <option value="all">All Vehicle Types</option>
+            </select>
+            <select class="filter-select" id="mgmt-filter-recession">
+              <option value="all">All Periods</option>
+              <option value="0">Non-Recession</option>
+              <option value="1">Recession</option>
+            </select>
+          </div>
+          <div class="toolbar-right">
+            <span style="font-size:11px;color:var(--text-muted)">Rows/page:</span>
+            <select class="filter-select" id="rows-per-page" style="width:70px">
+              <option value="5">5</option>
+              <option value="10" selected>10</option>
+              <option value="25">25</option>
+              <option value="50">50</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="data-table-container" style="max-height:520px;overflow-y:auto">
+          <table class="data-table" id="data-table">
+            <thead>
+              <tr>
+                <th class="col-check"><input type="checkbox" id="select-all" title="Select All" /></th>
+                <th class="col-num">#</th>
+                <th data-sort="Date">Date <span class="sort-icon"></span></th>
+                <th data-sort="Year">Year <span class="sort-icon"></span></th>
+                <th data-sort="Month">Month <span class="sort-icon"></span></th>
+                <th data-sort="Vehicle_Type">Type <span class="sort-icon"></span></th>
+                <th data-sort="Automobile_Sales">Sales <span class="sort-icon"></span></th>
+                <th data-sort="Advertising_Expenditure">Ad Spend <span class="sort-icon"></span></th>
+                <th data-sort="unemployment_rate">Unemp% <span class="sort-icon"></span></th>
+                <th data-sort="Recession">Status <span class="sort-icon"></span></th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="table-body"></tbody>
+          </table>
+        </div>
+        <div class="table-footer">
+          <span id="table-info">Showing 0 records</span>
+          <div class="pagination" id="pagination"></div>
+        </div>
+
+        <!-- Management summary stats -->
+        <div class="stat-bar" id="mgmt-stats" style="margin-top:16px"></div>
+      </section>
+
+      <!-- ══════ REPORTS ══════ -->
+      <section class="dashboard-section" id="section-reports">
+        <div class="page-header">
+          <div>
+            <h2>📑 Summary Reports</h2>
+            <p>Aggregated insights and statistical breakdowns</p>
+          </div>
+        </div>
+
+        <div class="kpi-grid" id="report-kpis"></div>
+
+        <div class="chart-grid">
+          <div class="chart-card">
+            <div class="chart-card-header">
+              <h3><span class="chart-icon">📊</span> Sales per Year (Stacked)</h3>
+            </div>
+            <div class="chart-wrapper"><canvas id="chart-rpt-stacked"></canvas></div>
+          </div>
+          <div class="chart-card">
+            <div class="chart-card-header">
+              <h3><span class="chart-icon">🔵</span> Correlation: Ad Spend → Sales</h3>
+            </div>
+            <div class="chart-wrapper"><canvas id="chart-rpt-correlation"></canvas></div>
+          </div>
+          <div class="chart-card">
+            <div class="chart-card-header">
+              <h3><span class="chart-icon">📊</span> Unemployment by Period</h3>
+            </div>
+            <div class="chart-wrapper"><canvas id="chart-rpt-unemp"></canvas></div>
+          </div>
+          <div class="chart-card">
+            <div class="chart-card-header">
+              <h3><span class="chart-icon">🎨</span> Vehicle Market Share (Polar)</h3>
+            </div>
+            <div class="chart-wrapper"><canvas id="chart-rpt-polar"></canvas></div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- ===== Toast Container ===== -->
+  <div class="toast-container" id="toast-container"></div>
+
+  <!-- ===== Record Modal ===== -->
+  <div class="modal-overlay" id="modal-overlay">
+    <div class="modal">
+      <h3 id="modal-title">Add Record</h3>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Date</label>
+          <input type="date" id="form-date" />
+        </div>
+        <div class="form-group">
+          <label>Vehicle Type</label>
+          <select id="form-vehicle-type">
+            <option value="Supermini">Supermini</option>
+            <option value="Smallfamily">Smallfamily</option>
+            <option value="Mediumfamily">Mediumfamily</option>
+            <option value="Executive">Executive</option>
+            <option value="Sports">Sports</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Automobile Sales</label>
+          <input type="number" id="form-sales" min="0" />
+        </div>
+        <div class="form-group">
+          <label>Ad Expenditure ($)</label>
+          <input type="number" id="form-adspend" min="0" />
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Unemployment Rate (%)</label>
+          <input type="number" id="form-unemp" min="0" max="100" step="0.1" />
+        </div>
+        <div class="form-group">
+          <label>Recession Period</label>
+          <select id="form-recession">
+            <option value="0">No — Normal Period</option>
+            <option value="1">Yes — Recession</option>
+          </select>
+        </div>
+      </div>
+      <div class="modal-actions">
+        <button class="btn btn-secondary" id="btn-modal-cancel">Cancel</button>
+        <button class="btn btn-primary" id="btn-modal-save">💾 Save Record</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== Confirm Dialog ===== -->
+  <div class="confirm-overlay" id="confirm-overlay">
+    <div class="confirm-dialog">
+      <div class="confirm-icon" id="confirm-icon">⚠️</div>
+      <h4 id="confirm-title">Confirm Action</h4>
+      <p id="confirm-message">Are you sure?</p>
+      <div class="confirm-actions">
+        <button class="btn btn-secondary" id="btn-confirm-cancel">Cancel</button>
+        <button class="btn btn-danger" id="btn-confirm-ok">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+
+</html>

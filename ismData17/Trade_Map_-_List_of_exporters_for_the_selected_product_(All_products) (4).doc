@@ -1,0 +1,67 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd"><html xmlns="http://www.w3.org/1999/xhtml"><head><title></title><META http-equiv="Content-Type" content="text/html; charset=utf-8" /></head><body><table align="center"><tr><td colspan="6"><center><b>List of exporters for the selected product </b></center></td></tr><tr><td colspan="6"><center>   Product: TOTAL All products</center></td></tr></table><table><tr><td> </td></tr></table><table id="ctl00_PageContent_GridLegendTable" class="table_legend" border="0">
+	<tr>
+		<td>Sources: ITC calculations based on UN COMTRADE and ITC statistics.</td>
+	</tr><tr>
+		<td>The world aggregation represents the sum of reporting and non reporting countries  </td>
+	</tr><tr>
+		<td>Data based on the partner reported data (Mirror data) are shown in orange </td>
+	</tr><tr>
+		<td>The data aggregated are mirror and direct data: the values are shown in purple.</td>
+	</tr><tr>
+		<td></td>
+	</tr><tr>
+		<td></td>
+	</tr><tr>
+		<td></td>
+	</tr>
+</table><table><tr><td> </td></tr></table><table id="ctl00_PageContent_GridLabelUnitTable" border="0">
+	<tr>
+		<td><span id="ctl00_PageContent_Label_Unit" class="Comment">Unit : US Dollar thousand</span></td>
+	</tr>
+</table><table><tr><td> </td></tr></table><div>
+	<table cellspacing="0" cellpadding="4" rules="all" border="1" id="ctl00_PageContent_MyGridView1" style="color:#002B54;border-color:#002B54;width:100%;border-collapse:collapse;">
+		<tr style="color:White;background-color:#5D7B9D;font-size:80%;font-weight:bold;">
+			<th scope="col">Exporters</th><th scope="col">Exported value in 2020</th><th scope="col">Exported value in 2021</th><th scope="col">Exported value in 2022</th><th scope="col">Exported value in 2023</th><th scope="col">Exported value in 2024</th>
+		</tr><tr align="right" style="background-color:#F7F6F3;font-size:80%;">
+			<td title="The world aggregation represents the sum of reporting and non reporting countries  " align="left" style="width:30%;">
+                            World
+                                </td><td title="The data aggregated are mirror and direct data" style="color:BlueViolet;border-color:#002B54;">17,494,281,875</td><td title="The data aggregated are mirror and direct data" style="color:BlueViolet;border-color:#002B54;">22,147,064,464</td><td title="The data aggregated are mirror and direct data" style="color:BlueViolet;border-color:#002B54;">24,686,362,569</td><td title="The data aggregated are mirror and direct data" style="color:BlueViolet;border-color:#002B54;">23,641,647,000</td><td title="The data aggregated are mirror and direct data" style="color:BlueViolet;border-color:#002B54;">23,926,424,736</td>
+		</tr><tr align="right" style="background-color:White;font-size:80%;">
+			<td align="left" style="width:30%;">
+                            Developing - 8 (D-8) Aggregation
+                                </td><td title="The data aggregated are mirror and direct data" style="color:BlueViolet;border-color:#002B54;">727,406,009</td><td title="The data aggregated are mirror and direct data" style="color:BlueViolet;border-color:#002B54;">1,000,633,003</td><td title="The data aggregated are mirror and direct data" style="color:BlueViolet;border-color:#002B54;">1,207,970,799</td><td title="The data aggregated are mirror and direct data" style="color:BlueViolet;border-color:#002B54;">1,122,248,639</td><td title="The data aggregated are mirror and direct data" style="color:BlueViolet;border-color:#002B54;">1,062,226,321</td>
+		</tr><tr align="right" style="background-color:#F7F6F3;font-size:80%;">
+			<td align="left" style="width:30%;">
+                            Malaysia
+                                </td><td>233,553,703</td><td>299,288,393</td><td>353,149,561</td><td>312,964,855</td><td>330,045,621</td>
+		</tr><tr align="right" style="background-color:White;font-size:80%;">
+			<td align="left" style="width:30%;">
+                            Indonesia
+                                </td><td>163,306,490</td><td>231,587,887</td><td>291,979,103</td><td>258,797,196</td><td>264,703,354</td>
+		</tr><tr align="right" style="background-color:#F7F6F3;font-size:80%;">
+			<td align="left" style="width:30%;">
+                            Türkiye
+                                </td><td>169,657,940</td><td>225,264,314</td><td>254,171,899</td><td>255,627,429</td><td>261,801,501</td>
+		</tr><tr align="right" style="background-color:White;font-size:80%;">
+			<td align="left" style="width:30%;">
+                            Bangladesh
+                                </td><td title="Mirror data" style="color:Goldenrod;border-color:#002B54;">42,921,222</td><td title="Mirror data" style="color:Goldenrod;border-color:#002B54;">54,909,346</td><td title="Mirror data" style="color:Goldenrod;border-color:#002B54;">68,581,754</td><td title="Mirror data" style="color:Goldenrod;border-color:#002B54;">58,217,970</td><td title="Mirror data" style="color:Goldenrod;border-color:#002B54;">60,944,209</td>
+		</tr><tr align="right" style="background-color:#F7F6F3;font-size:80%;">
+			<td align="left" style="width:30%;">
+                            Nigeria
+                                </td><td>33,361,475</td><td>47,570,421</td><td>63,338,596</td><td>60,650,575</td><td>53,796,445</td>
+		</tr><tr align="right" style="background-color:White;font-size:80%;">
+			<td align="left" style="width:30%;">
+                            Egypt
+                                </td><td>29,322,920</td><td>43,636,852</td><td>52,115,728</td><td>42,553,243</td><td>44,846,871</td>
+		</tr><tr align="right" style="background-color:#F7F6F3;font-size:80%;">
+			<td align="left" style="width:30%;">
+                            Pakistan
+                                </td><td>22,245,688</td><td>28,880,006</td><td>31,175,925</td><td>28,950,086</td><td>32,460,566</td>
+		</tr><tr align="right" style="background-color:White;font-size:80%;">
+			<td align="left" style="width:30%;">
+                            Iran, Islamic Republic of
+                                </td><td>33,036,571</td><td>69,495,784</td><td>93,458,233</td><td>104,487,285</td><td title="Mirror data" style="color:Goldenrod;border-color:#002B54;">13,627,754</td>
+		</tr>
+	</table>
+</div></body></html>
